@@ -1,0 +1,317 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Python基础学习3 | Live a good life meet slowly</title><meta name="author" content="cc16"><meta name="copyright" content="cc16"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="python 3面向对象他的核心思想是 封装，继承，多态类与对象 可以使用class关键字来创建一个类，之后要以类的名称加冒号结尾：  123class ClassName:    &#x27;类的帮助信息&#x27;  #类文档字符串    class_suite  #类体  类的帮助信息可以通过ClassName.__doc__查看。 class_suite由类成员，方法，数据属性组成。  1">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Python基础学习3">
+<meta property="og:url" content="http://example.com/2026/12/03/Python-3/index.html">
+<meta property="og:site_name" content="Live a good life meet slowly">
+<meta property="og:description" content="python 3面向对象他的核心思想是 封装，继承，多态类与对象 可以使用class关键字来创建一个类，之后要以类的名称加冒号结尾：  123class ClassName:    &#x27;类的帮助信息&#x27;  #类文档字符串    class_suite  #类体  类的帮助信息可以通过ClassName.__doc__查看。 class_suite由类成员，方法，数据属性组成。  1">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200">
+<meta property="article:published_time" content="2026-12-03T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-03T03:49:40.931Z">
+<meta property="article:author" content="cc16">
+<meta property="article:tag" content="Python">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Python基础学习3",
+  "url": "http://example.com/2026/12/03/Python-3/",
+  "image": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200",
+  "datePublished": "2026-12-03T04:00:00.000Z",
+  "dateModified": "2026-12-03T03:49:40.931Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "cc16",
+      "url": "http://example.com"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="http://example.com/2026/12/03/Python-3/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.7.2"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: true,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'Python基础学习3',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/css/custom.css"><meta name="generator" content="Hexo 8.1.2"></head><body><div class="bg-animation" id="web_bg" style="background-image: url(/url(https:/w.wallhaven.cc/full/wq/wallhaven-wqppkx.jpg));"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/tx.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">6</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">1</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">2</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&amp;w=1200);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">Live a good life meet slowly</span></a><a class="nav-page-title" href="/"><span class="site-name">Python基础学习3</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">Python基础学习3</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-03T04:00:00.000Z" title="发表于 2026-12-03 12:00:00">2026-12-03</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-03T03:49:40.931Z" title="更新于 2026-12-03 11:49:40">2026-12-03</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/python/">python</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><h1 id="python-3"><a href="#python-3" class="headerlink" title="python 3"></a>python 3</h1><h2 id="面向对象"><a href="#面向对象" class="headerlink" title="面向对象"></a>面向对象</h2><h4 id="他的核心思想是-封装，继承，多态"><a href="#他的核心思想是-封装，继承，多态" class="headerlink" title="他的核心思想是 封装，继承，多态"></a>他的核心思想是 <font color="green">封装，继承，多态</font></h4><h5 id="类与对象"><a href="#类与对象" class="headerlink" title="类与对象"></a>类与对象</h5><ol>
+<li>可以使用class关键字来创建一个类，之后要以<font color="navyblue">类的名称加冒号结尾：</font></li>
+</ol>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">ClassName</span>:</span><br><span class="line">    <span class="string">&#x27;类的帮助信息&#x27;</span>  <span class="comment">#类文档字符串</span></span><br><span class="line">    class_suite  <span class="comment">#类体</span></span><br></pre></td></tr></table></figure>
+<ol start="2">
+<li>类的帮助信息可以通过ClassName.__doc__查看。</li>
+<li>class_suite由类成员，方法，数据属性组成。</li>
+</ol>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">cc</span>:</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params">self,name,age</span>):</span><br><span class="line">        <span class="variable language_">self</span>.name=name</span><br><span class="line">        <span class="variable language_">self</span>.age=age</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">eat</span>(<span class="params">self</span>):</span><br><span class="line">        <span class="built_in">print</span>(<span class="variable language_">self</span>.name+<span class="string">&quot;is eating.&quot;</span>)</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">sleep</span>(<span class="params">self</span>):</span><br><span class="line">        <span class="built_in">print</span>(<span class="variable language_">self</span>.name+<span class="string">&quot;is sleeping.&quot;</span>)</span><br><span class="line">p=cc(<span class="string">&quot;tom&quot;</span>,<span class="number">20</span>)</span><br><span class="line"><span class="built_in">print</span>(p.name)</span><br><span class="line">p.eat()</span><br><span class="line">p.name=<span class="string">&quot;Jerry&quot;</span></span><br><span class="line">p.sleep()</span><br></pre></td></tr></table></figure>
+<ul>
+<li><strong>init</strong>()方法是一种特殊的方法，它在创建对象时被临时调用，被称为类的构造函数或者初始方法。<font color="navyblue">它是双下划线———不是单个</font></li>
+<li>self参数是指对象本身的引用，可以在方法内部使用来访问对象属性和方法。</li>
+<li>创建了一个p是cc的对象。它的name属性是tom age属性是20</li>
+<li>在这里面这个例子中，直接输出p的name属性，再调用p的eat方法。<br>后面是直接修改p的name属性，再调用p的sleep方法。</li>
+</ul>
+<p><font color="green">（补充self）</font></p>
+<ul>
+<li>类的方法与普通函数区别是它们必须有一个额外的参数名称，按照惯例叫self。self代表的是实例。self也 代表当前类的地址，而self__class__是指向类</li>
+<li>self 不是 python 关键字，我们把他换成其他的类名也是可以正常执行的</li>
+</ul>
+<h6 id="创建一个实例"><a href="#创建一个实例" class="headerlink" title="创建一个实例"></a>创建一个实例</h6><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="string">&quot;创建 Employee 类的第一个对象&quot;</span></span><br><span class="line">emp1=Employee(<span class="string">&quot;Jok，2000&quot;</span>)</span><br><span class="line"><span class="string">&quot;创建 Employee 类的第二个对象&quot;</span></span><br><span class="line">emp2=Employee(<span class="string">&quot;Mar，5000&quot;</span>)</span><br></pre></td></tr></table></figure>
+<ul>
+<li>以下使用类的名称为Employee来实例化，并通过__init__方法来接收参数。</li>
+</ul>
+<h6 id="访问属性"><a href="#访问属性" class="headerlink" title="访问属性"></a>访问属性</h6><p>我们可以通过点号.来访问对象的属性。比如</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">p.eat()</span><br><span class="line">p.name=<span class="string">&quot;Jerry&quot;</span></span><br><span class="line">p.sleep()</span><br></pre></td></tr></table></figure>
+<ul>
+<li><p>比如在这里就是调用p的属性。来访问类的变量。</p>
+</li>
+<li><p>我们除了这个还可以通<br>getattr(obj,name[default]):来访问一个对象的属性。<br>hasattr(obj,name):检查是否存在一个属性。<br>setattr(obj,name,value) : 设置一个属性。如果属性不存在，会创建一个新属性。<br>delattr(obj, name) : 删除属性。</p>
+</li>
+</ul>
+<h4 id="内置类属性"><a href="#内置类属性" class="headerlink" title="内置类属性"></a>内置类属性</h4><ul>
+<li><em>dict</em>_ : 类的属性（包含一个字典，由类的数据属性组成）<br><strong>doc</strong> :类的文档字符串<br><strong>name</strong>: 类名<br><strong>module</strong>: 类定义所在的模块（类的全名是’<strong>main</strong>.className’，如果类位于一个导入模块mymod中，那么className.<strong>module</strong> 等于 mymod）<br><strong>bases</strong> : 类的所有父类构成元素（包含了一个由所有父类组成的元组）</li>
+</ul>
+<h4 id="对象销毁（看累了）"><a href="#对象销毁（看累了）" class="headerlink" title="对象销毁（看累了）"></a>对象销毁（看累了）</h4><p>简单来说一下吧我们先举例子</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">a=<span class="number">50</span>  <span class="comment">#创建对象为&lt;50&gt;</span></span><br><span class="line">b=a   <span class="comment">#增加引用，&lt;50&gt;的计数</span></span><br><span class="line">c=[b]  <span class="comment">#增加引用，&lt;50&gt;的计数</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">del</span> a   <span class="comment">#减少引用，&lt;50&gt;的计数</span></span><br><span class="line">b=<span class="number">100</span>   <span class="comment">#减少引用，&lt;50&gt;的计数</span></span><br><span class="line">c[<span class="number">0</span>]=-<span class="number">1</span>  <span class="comment">#减少引用，&lt;50&gt;的计数</span></span><br></pre></td></tr></table></figure>
+<ul>
+<li>我们这里用简单的话来说就是<font color="navyblue">房间和钥匙</font>比喻<br>a&#x3D;40我们先打开了一个房间，里面是50，给了a钥匙（计数1）<br>b&#x3D;a 我们配了新的钥匙给b（计数2）<br>c&#x3D;[b] 把钥匙放在盒子里面（计数3）<br>当计数为0,python会将房间拆掉（回收内存）<br>del a  把a钥匙删除（计数2）<br>b&#x3D;100  我们新打开了一个房间，里面是100，给了b钥匙（计数重新计1）<br>c[0]&#x3D;-1 因为之前del删除a所以变量为0</li>
+</ul>
+<p>例子<br>析构函数 <strong>del</strong>，__del__在对象销毁的时候被调用，当对象不再被使用时，__del__方法运行：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">Point</span>:</span><br><span class="line">   <span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params"> self, x=<span class="number">0</span>, y=<span class="number">0</span></span>):</span><br><span class="line">      <span class="variable language_">self</span>.x = x</span><br><span class="line">      <span class="variable language_">self</span>.y = y</span><br><span class="line">   <span class="keyword">def</span> <span class="title function_">__del__</span>(<span class="params">self</span>):   <span class="comment">#在这里使用__del__</span></span><br><span class="line">      class_name = <span class="variable language_">self</span>.__class__.__name__</span><br><span class="line">      <span class="built_in">print</span> class_name, <span class="string">&quot;销毁&quot;</span></span><br><span class="line"> </span><br><span class="line">pt1 = Point()</span><br><span class="line">pt2 = pt1</span><br><span class="line">pt3 = pt1</span><br><span class="line"><span class="built_in">print</span> <span class="built_in">id</span>(pt1), <span class="built_in">id</span>(pt2), <span class="built_in">id</span>(pt3) <span class="comment"># 打印对象的id</span></span><br><span class="line"><span class="keyword">del</span> pt1</span><br><span class="line"><span class="keyword">del</span> pt2</span><br><span class="line"><span class="keyword">del</span> pt3</span><br></pre></td></tr></table></figure>
+<ul>
+<li>他的结果是3个3083401324一样的数<br>在最后他也被del销毁</li>
+</ul>
+<p>半结合例子</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">WashingMachine</span>:</span><br><span class="line">    h=<span class="number">850</span></span><br><span class="line">    w=<span class="number">460</span></span><br><span class="line">    c=<span class="number">595</span></span><br><span class="line">    brand=<span class="string">&quot;haier&quot;</span></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params">self</span>):     <span class="comment">#定义一个self具体的对象</span></span><br><span class="line">        <span class="variable language_">self</span>.__color=<span class="string">&#x27;red&#x27;</span><span class="comment">#这里是设置属性或者方法为私有方法</span></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">get__color</span>(<span class="params">self</span>): <span class="comment">#把私有属性的值借出来给外部看</span></span><br><span class="line">        <span class="string">&quot;&quot;&quot;获取颜色&quot;&quot;&quot;</span></span><br><span class="line">        <span class="keyword">return</span> <span class="variable language_">self</span>.__color</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">set__color</span>(<span class="params">self,color</span>):<span class="comment">#把外部传来的新值给写进去</span></span><br><span class="line">        <span class="string">&quot;&quot;&quot;设置颜色&quot;&quot;&quot;</span></span><br><span class="line">        <span class="keyword">if</span> color <span class="keyword">in</span>[<span class="string">&#x27;red&#x27;</span>,<span class="string">&#x27;blue&#x27;</span>,<span class="string">&#x27;yellow&#x27;</span>]: <span class="comment">#进行一个判断</span></span><br><span class="line">            <span class="variable language_">self</span>.__color=color</span><br><span class="line">        <span class="keyword">else</span>:</span><br><span class="line">            <span class="built_in">print</span>(<span class="string">&#x27;违规的颜色&#x27;</span>)</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">start</span>(<span class="params">self</span>):</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">&#x27;启动洗衣机，开始洗衣服&#x27;</span>)</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">stop</span>(<span class="params">self</span>):</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">&#x27;关闭洗衣机&#x27;</span>)</span><br><span class="line">haier1=WashingMachine()    <span class="comment">#类通过括号来进行使用，生成一个具体的对象</span></span><br><span class="line">haier1.set__color(<span class="string">&#x27;yellow&#x27;</span>)      <span class="comment">#通过修改的方法，去修改对象里面的颜色</span></span><br><span class="line"><span class="built_in">print</span>(haier1.get__color())           <span class="comment">#get方法获取当前的颜色</span></span><br></pre></td></tr></table></figure>
+<ul>
+<li>类文档字符”””设置颜色”””他可以被help（）调用</li>
+</ul>
+<h6 id="父类与子类"><a href="#父类与子类" class="headerlink" title="父类与子类"></a>父类与子类</h6><p><font color="green">被继承的类叫父类，继承的类称为子类。</font><br>子类可以，继承父类的，属性和方法。并且可以添加自己的属性和方法<br>通过继承创建的新类称为子类或派生类，被继承的类称为基类、父类或超类。<br>面向对象的编程带来的主要好处之一是代码的重用，实现这种重用的方法之一是通过继承机制。</p>
+<p>继承语法</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">派生类名</span>(<span class="title class_ inherited__">基类名</span>)</span><br><span class="line">    ...</span><br></pre></td></tr></table></figure>
+
+
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">Animal</span>:</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params">self,name</span>):</span><br><span class="line">        <span class="variable language_">self</span>.name=name</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">speak</span>(<span class="params">self</span>):<span class="comment">#如果没有写speak方法他就会按照下面报错</span></span><br><span class="line">        <span class="keyword">raise</span> NotImplementedError(<span class="string">&quot;Subclass must implement abstract method&quot;</span>)<span class="comment">#这个是报错的意思</span></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">Dog</span>(<span class="title class_ inherited__">Animal</span>):</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">speak</span>(<span class="params">self</span>):</span><br><span class="line">        <span class="keyword">return</span><span class="string">&quot;woof&quot;</span></span><br><span class="line">my_dog=Dog(<span class="string">&quot;cc3&quot;</span>)  <span class="comment">#创建了一个cc3的狗，我们也让它继承了父类</span></span><br><span class="line"><span class="built_in">print</span>(my_dog.name)</span><br><span class="line"><span class="built_in">print</span>(my_dog.speak())</span><br></pre></td></tr></table></figure>
+<ul>
+<li>在这个里面运用了抽象方法speak，dog继承了animal，又写出speak方法所以调用出woof</li>
+</ul>
+<h5 id="在Python-子类继承父类构造函数说明"><a href="#在Python-子类继承父类构造函数说明" class="headerlink" title="在Python 子类继承父类构造函数说明"></a>在Python 子类继承父类构造函数说明</h5><p>情况一：子类需要自动调用父类的方法：子类不重写__init__()方法，实例化子类后，会自动调用父类的__init__()的方法。</p>
+<p>情况二：子类不需要自动调用父类的方法：子类重写__init__()方法，实例化子类后，将不会自动调用父类的__init__()的方法。</p>
+<p>情况三：如果重写了__init__ 时，要继承父类的构造方法，可以使用 super 关键字：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">super</span>(子类，<span class="variable language_">self</span>).__init__(参数<span class="number">1</span>，参数<span class="number">2</span>，....)</span><br></pre></td></tr></table></figure>
+<p>还有一种</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">父类名称.__init__(<span class="variable language_">self</span>,参数<span class="number">1</span>，参数<span class="number">2</span>，...)</span><br></pre></td></tr></table></figure>
+<p>例子</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">Father</span>(<span class="title class_ inherited__">object</span>):</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params">self, name</span>):</span><br><span class="line">        <span class="variable language_">self</span>.name=name</span><br><span class="line">        <span class="built_in">print</span> ( <span class="string">&quot;name: %s&quot;</span> %( <span class="variable language_">self</span>.name))</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">getName</span>(<span class="params">self</span>):</span><br><span class="line">        <span class="keyword">return</span> <span class="string">&#x27;Father &#x27;</span> + <span class="variable language_">self</span>.name</span><br><span class="line"> </span><br><span class="line"><span class="keyword">class</span> <span class="title class_">Son</span>(<span class="title class_ inherited__">Father</span>):</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params">self, name</span>):</span><br><span class="line">        <span class="built_in">super</span>(Son, <span class="variable language_">self</span>).__init__(name)   <span class="comment">#在这里我们通过super来调用父类</span></span><br><span class="line">        <span class="built_in">print</span> (<span class="string">&quot;hi&quot;</span>)</span><br><span class="line">        <span class="variable language_">self</span>.name =  name</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">getName</span>(<span class="params">self</span>):</span><br><span class="line">        <span class="keyword">return</span> <span class="string">&#x27;Son &#x27;</span>+<span class="variable language_">self</span>.name</span><br><span class="line"> </span><br><span class="line"><span class="keyword">if</span> __name__==<span class="string">&#x27;__main__&#x27;</span>:</span><br><span class="line">    son=Son(<span class="string">&#x27;runoob&#x27;</span>)</span><br><span class="line">    <span class="built_in">print</span> ( son.getName() )</span><br></pre></td></tr></table></figure>
+<p>派生类的声明，与他们的父类类似，继承的基类列表跟在类名之后，如下所示：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">sub</span> (a1[, a2, ...]):</span><br><span class="line">    ...</span><br></pre></td></tr></table></figure>
+<p>例子</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">Phone</span>:             <span class="comment"># 定义父类（手机）</span></span><br><span class="line">   phoneBrand = <span class="string">&quot;诺基亚&quot;</span>  <span class="comment"># 类属性（类似你的 parentAttr = 100）</span></span><br><span class="line">   </span><br><span class="line">   <span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params">self</span>):</span><br><span class="line">      <span class="built_in">print</span> (<span class="string">&quot;调用父类（手机）的构造函数&quot;</span>)</span><br><span class="line"> </span><br><span class="line">   <span class="keyword">def</span> <span class="title function_">makeCall</span>(<span class="params">self</span>):</span><br><span class="line">      <span class="built_in">print</span> (<span class="string">&#x27;调用父类方法：开始打电话&#x27;</span>)</span><br><span class="line"> </span><br><span class="line">   <span class="keyword">def</span> <span class="title function_">setBrand</span>(<span class="params">self, brand</span>):</span><br><span class="line">      <span class="comment"># 修改类属性</span></span><br><span class="line">      Phone.phoneBrand = brand</span><br><span class="line"> </span><br><span class="line">   <span class="keyword">def</span> <span class="title function_">getBrand</span>(<span class="params">self</span>):</span><br><span class="line">      <span class="built_in">print</span>(<span class="string">&quot;父类属性（手机品牌） :&quot;</span>) , Phone.phoneBrand</span><br><span class="line"> </span><br><span class="line"><span class="keyword">class</span> <span class="title class_">SmartPhone</span>(<span class="title class_ inherited__">Phone</span>): <span class="comment"># 定义子类（智能手机），继承自 Phone</span></span><br><span class="line">   <span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params">self</span>):</span><br><span class="line">      <span class="comment"># 注意：这里和你原代码一样，没有调用父类的 __init__，直接重写了</span></span><br><span class="line">      <span class="built_in">print</span> (<span class="string">&quot;调用子类（智能手机）的构造函数&quot;</span>)</span><br><span class="line"> </span><br><span class="line">   <span class="keyword">def</span> <span class="title function_">surfInternet</span>(<span class="params">self</span>):</span><br><span class="line">      <span class="built_in">print</span> (<span class="string">&#x27;调用子类方法：连接4G网络上网&#x27;</span>)</span><br><span class="line">sp = SmartPhone()        <span class="comment"># 实例化子类</span></span><br><span class="line">sp.surfInternet()        <span class="comment"># 调用子类独有的方法</span></span><br><span class="line">sp.makeCall()            <span class="comment"># 调用父类的方法（继承来的）</span></span><br><span class="line">sp.setBrand(<span class="string">&quot;苹果&quot;</span>)       <span class="comment"># 再次调用父类的方法 - 设置属性值</span></span><br><span class="line">sp.getBrand()              <span class="comment">#再次调用父类的办法- 获取属性值</span></span><br></pre></td></tr></table></figure>
+<p>继承多个类</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">A</span>:        <span class="comment"># 定义类 A</span></span><br><span class="line">.....</span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">B</span>:         <span class="comment"># 定义类 B</span></span><br><span class="line">.....</span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">C</span>(A, B):   <span class="comment"># 继承类 A 和 B</span></span><br><span class="line">.....</span><br></pre></td></tr></table></figure>
+<ul>
+<li>issubclass() - 布尔函数判断一个类是另一个类的子类或者子孙类，语法：issubclass(sub,sup)</li>
+<li>isinstance(obj, Class) 布尔函数如果obj是Class类的实例对象或者是一个Class子类的实例对象则返回true。</li>
+</ul>
+<h6 id="封装和多态（方法重写和方法重载）"><a href="#封装和多态（方法重写和方法重载）" class="headerlink" title="封装和多态（方法重写和方法重载）"></a>封装和多态（方法重写和方法重载）</h6><ol>
+<li>类的私有属性：<br>使用私有变量和方法：在变量或方法名称前加上双下划线__就可以定义为私有的，不能在类的外部使用和访问。在内部使用方法时self.__a</li>
+<li>类的方法用关键字def定义一个方法，与一般函数不同，它必须有参数self，且为第一个参数。</li>
+<li>Python不允许实例化的类访问私有数据，但你可以使用 object._className__attrName（ 对象名._类名__私有属性名 ）访问属性，参考以下实例：</li>
+</ol>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">Runoob</span>:</span><br><span class="line">    __site = <span class="string">&quot;www.cc16.com&quot;</span></span><br><span class="line"></span><br><span class="line">runoob = Runoob()</span><br><span class="line"><span class="built_in">print</span>(runoob._Runoob__site)</span><br></pre></td></tr></table></figure>
+<p>得出结果是<a target="_blank" rel="noopener" href="http://www.cc16.com/">www.cc16.com</a><br>4. 单下划线、双下划线、头尾双下划线说明：<br><strong>foo</strong>: 定义的是特殊方法，一般是系统定义名字 ，类似 <strong>init</strong>() 之类的。<br>_foo: 以单下划线开头的表示的是 protected 类型的变量，即保护类型只能允许其本身与子类进行访问，不能用于 from module import *<br>__foo: 双下划线的表示的是私有类型(private)的变量, 只能是允许这个类本身进行访问了。</p>
+<h6 id="方法重写"><a href="#方法重写" class="headerlink" title="方法重写"></a>方法重写</h6><p>可以在子类里面去冲洗你的父类方法：<br>例子</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">Animal</span>:        <span class="comment"># 定义父类</span></span><br><span class="line">   <span class="keyword">def</span> <span class="title function_">myMethod</span>(<span class="params">self</span>):</span><br><span class="line">      <span class="built_in">print</span> (<span class="string">&#x27;调用父类方法&#x27;</span>)</span><br><span class="line"> </span><br><span class="line"><span class="keyword">class</span> <span class="title class_">dog</span>(<span class="title class_ inherited__">Animal</span>): <span class="comment"># 定义子类</span></span><br><span class="line">   <span class="keyword">def</span> <span class="title function_">myMethod</span>(<span class="params">self</span>):</span><br><span class="line">      <span class="built_in">print</span> (<span class="string">&#x27;调用子类方法&#x27;</span>)</span><br><span class="line"> </span><br><span class="line">c = dog()          <span class="comment"># 子类实例</span></span><br><span class="line">c.myMethod()         <span class="comment"># 子类调用重写方法     </span></span><br></pre></td></tr></table></figure>
+<p>结果是调用子类方法</p>
+<h5 id="方法重载"><a href="#方法重载" class="headerlink" title="方法重载"></a>方法重载</h5><ol>
+<li><strong>init</strong> ( self [,args…] )<br>构造函数<br>简单的调用方法: obj &#x3D; className(args)</li>
+<li><strong>del</strong>( self )<br>析构方法, 删除一个对象<br>简单的调用方法 : del obj</li>
+<li><strong>repr</strong>( self )<br>转化为供解释器读取的形式<br>简单的调用方法 : repr(obj)</li>
+<li><pre><code>__str__( self )
+</code></pre>
+</li>
+</ol>
+<p>用于将值转化为适于人阅读的形式<br>简单的调用方法 : str(obj)<br>5. 	<strong>cmp</strong> ( self, x )<br>对象比较<br>简单的调用方法 : cmp(obj, x)</p>
+<h5 id="运算符重载"><a href="#运算符重载" class="headerlink" title="运算符重载"></a>运算符重载</h5><p>例子</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">Wallet</span>:</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params">self, money</span>):</span><br><span class="line">        <span class="variable language_">self</span>.money = money</span><br><span class="line"></span><br><span class="line">    <span class="comment"># 1. 重载加号 &#x27;+&#x27; (执行 钱包1 + 钱包2)</span></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__add__</span>(<span class="params">self, other</span>):</span><br><span class="line">        <span class="comment"># 把两个钱包里的钱加起来，返回一个新钱包</span></span><br><span class="line">        <span class="keyword">return</span> Wallet(<span class="variable language_">self</span>.money + other.money)</span><br><span class="line"></span><br><span class="line">    <span class="comment"># 2. 重载等号 &#x27;==&#x27; (执行 钱包1 == 钱包2)</span></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__eq__</span>(<span class="params">self, other</span>):</span><br><span class="line">        <span class="comment"># 只要钱一样多，就认为是相等的</span></span><br><span class="line">        <span class="keyword">return</span> <span class="variable language_">self</span>.money == other.money</span><br><span class="line">        </span><br><span class="line">    <span class="comment"># 3. 重载打印函数 (不写的话，print会输出 &lt;__main__.Wallet object...&gt;)</span></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__str__</span>(<span class="params">self</span>):</span><br><span class="line">        <span class="keyword">return</span> <span class="string">f&quot;钱包里还有 <span class="subst">&#123;self.money&#125;</span> 元&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># --- 测试一下 ---</span></span><br><span class="line">w1 = Wallet(<span class="number">100</span>)</span><br><span class="line">w2 = Wallet(<span class="number">200</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 如果没写 __add__，这里会直接报错 TypeError: unsupported operand type(s)</span></span><br><span class="line">w3 = w1 + w2  </span><br><span class="line"><span class="built_in">print</span>(w3)      <span class="comment"># 输出: 钱包里还有 300 元</span></span><br><span class="line"></span><br><span class="line"><span class="built_in">print</span>(w1 == w2) <span class="comment"># 输出: False (因为 100 != 200)</span></span><br></pre></td></tr></table></figure>
+<p>常用的：</p>
+<ul>
+<li><strong>sub</strong>：重载 - 号（相减）</li>
+<li><strong>mul</strong>：重载 * 号（相乘）</li>
+<li><strong>truediv</strong>：重载 &#x2F; 号（相除）</li>
+<li><strong>gt</strong>：重载 &gt; 号（大于）</li>
+<li><strong>lt</strong>：重载 &lt; 号（小于）</li>
+<li><strong>len</strong>：重载 len() 函数（比如算钱包里有几张纸币，或者列表有多长）</li>
+</ul>
+<p>总结：<br>类(Class): 用来描述具有相同的属性和方法的对象的集合。它定义了该集合中每个对象所共有的属性和方法。对象是类的实例。<br>类变量：类变量在整个实例化的对象中是公用的。类变量定义在类中且在函数体之外。类变量通常不作为实例变量使用。<br>数据成员：类变量或者实例变量, 用于处理类及其实例对象的相关的数据。<br>方法重写：如果从父类继承的方法不能满足子类的需求，可以对其进行改写，这个过程叫方法的覆盖（override），也称为方法的重写。<br>局部变量：定义在方法中的变量，只作用于当前实例的类。<br>实例变量：在类的声明中，属性是用变量来表示的。这种变量就称为实例变量，是在类声明的内部但是在类的其他成员方法之外声明的。<br>继承：即一个派生类（derived class）继承基类（base class）的字段和方法。继承也允许把一个派生类的对象作为一个基类对象对待。例如，有这样一个设计：一个Dog类型的对象派生自Animal类，这是模拟”是一个（is-a）”关系（例图，Dog是一个Animal）。<br>实例化：创建一个类的实例，类的具体对象。<br>方法：类中定义的函数。<br>对象：通过类定义的数据结构实例。对象包括两个数据成员（类变量和实例变量）和方法。</p>
+<p>心结：python2和python3还是有一点区别的在语法上需要注意</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="http://example.com">cc16</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="http://example.com/2026/12/03/Python-3/">http://example.com/2026/12/03/Python-3/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="http://example.com" target="_blank">Live a good life meet slowly</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/Python/">Python</a></div><div class="post-share"><div class="social-share" data-image="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&amp;w=1200" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related full-width" href="/2026/11/21/python-practice%202/" title="Python小节小练习"><img class="cover" src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&amp;w=1200" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">Python小节小练习</div></div><div class="info-2"><div class="info-item-1">练习1【题目背景】你需要用 Python 编写一个控制台小程序，用来管理用户的“程序员成长任务”。系统在运行过程中能够接受用户的指令，更新进度，并在退出时保存数据。基础：变量、print、input、if&#x2F;else 条件判断、for&#x2F;while 循环、break、累加运算123456789101112131415161718192021222324252627282930313233343536373839404142434445user_date=&#123;    &quot;nickname&quot;:&quot;小码农&quot;,    &quot;level&quot;:1,    &quot;exp&quot;:0,    &quot;tasks&quot;:[        &#123;&quot;id&quot;:1,&quot;name&quot;:&quot;复习python基础&quot;,&quot;reward&quot;:50,&quot;completed&quot;:False&#125;,        &#123;&qu...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2026/11/21/python-for-while-practice/" title="Python循环小练习"><img class="cover" src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-11-21</div><div class="info-item-2">Python循环小练习</div></div><div class="info-2"><div class="info-item-1">循坏小练习：for的循环123for i  in range(1,121):    if i %2==1:#i&amp;2==0#余0就是偶数，i%2==1#余1就是奇数     print(i) 12345s=0for i  in range(1,101):#要注意in连接    if i%2==0:        s=s+i #i是循环        print(s)#输出结果2250 1234result=1#乘法必须初始1for i  in range(1,11):#要注意in连接    result=result*i#i是循环print(result)#顶格结束循环 12345count=0for i  in range(1,201):#要注意in连接    if i%7==0:        count=count+1print(count)#顶格只报一次结果 小公式1.求和：准备s&#x3D;0遇到算进去的数就s&#x3D;s+i2.求乘积：准备result&#x3D;1，遇到算进去的数就result&#x3D;result*i3.数个数：准备count&#x3D;...</div></div></div></a><a class="pagination-related" href="/2026/11/21/python-practice%202/" title="Python小节小练习"><img class="cover" src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-11-21</div><div class="info-item-2">Python小节小练习</div></div><div class="info-2"><div class="info-item-1">练习1【题目背景】你需要用 Python 编写一个控制台小程序，用来管理用户的“程序员成长任务”。系统在运行过程中能够接受用户的指令，更新进度，并在退出时保存数据。基础：变量、print、input、if&#x2F;else 条件判断、for&#x2F;while 循环、break、累加运算123456789101112131415161718192021222324252627282930313233343536373839404142434445user_date=&#123;    &quot;nickname&quot;:&quot;小码农&quot;,    &quot;level&quot;:1,    &quot;exp&quot;:0,    &quot;tasks&quot;:[        &#123;&quot;id&quot;:1,&quot;name&quot;:&quot;复习python基础&quot;,&quot;reward&quot;:50,&quot;completed&quot;:False&#125;,        &#123;&qu...</div></div></div></a><a class="pagination-related" href="/2026/11/21/Python-1/" title="Python基础学习1"><img class="cover" src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-11-21</div><div class="info-item-2">Python基础学习1</div></div><div class="info-2"><div class="info-item-1">python运行终端:dircd查找找到路径python 文件名.py 输出（f“字符串” “字符串”） 加f可以合并一句输出（全名f-string）print (5&#x2F;&#x2F;2)除整print (5%2)取余print (f”…{int（a)&#x2F;&#x2F;（b)}…”)input（“输入内容”） if a&#x3D;&#x3D;90:  print（“A”）elifs a&#x3D;&#x3D;80:  print（“B”）else:   print（“C”） print（True and False）#布尔值哦 比较:and or注意缩进 for循环：适合知道循环多少次，遍历数据while循环：条件成立就一直循环，适合不知道一共循环多少次for i in range(5):    print(i) 输出：0 1 2 3 4i &#x3D; 1while i &lt;&#x3D; 5:    print(i)i &#x3D; i + 1 输出：0 1 2 3 4 5区别for：确定循环次数、遍历列表&#x2F;字符串 while：不确定次数，等到某个条件...</div></div></div></a><a class="pagination-related" href="/2026/11/21/Python-2/" title="Python基础学习2"><img class="cover" src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-11-21</div><div class="info-item-2">Python基础学习2</div></div><div class="info-2"><div class="info-item-1">Python 2函数定义1.函数代码以def（关键字）开头，后要以圆括号（）。2.参数要在（）里面3.函数内容以冒号开始,并且缩进。4.return[表达式]，结束函数，不带它相当于返回None。5.函数第一行字符可以用文档字符串-用于存放函数说明 123def printme(str)：#注意格式，和缩进    print str    return printme:这是一个自定义函数名（输出）函数&#x3D;一个带名字的代码块 调用1.定义一个函数给了他名称还有参数还有代码块结构。2.结构好了之后，可以通过另一个函数直接调用执行，也可以通过Python提示符执行。 1234def show_card(info):    print(&quot;这是一个测试&quot;)    return    #这是一个定义函数  12show_card(info)#这个就是调用函数 参数参数分两种：1.形参（形式参数）：在def定义函数中（）里面的变量名。它就像一个占字符（占字符就是赖着不走）2.实参（实际参数）：在调用函数时，括号里面填的是真正数据参数常见的类型：必备参数 12345#...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/tx.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">cc16</div><div class="author-info-description"></div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">6</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">1</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">2</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/xxxxxx"><i class="fab fa-github"></i><span>Follow Me</span></a></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#python-3"><span class="toc-number">1.</span> <span class="toc-text">python 3</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%9D%A2%E5%90%91%E5%AF%B9%E8%B1%A1"><span class="toc-number">1.1.</span> <span class="toc-text">面向对象</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E4%BB%96%E7%9A%84%E6%A0%B8%E5%BF%83%E6%80%9D%E6%83%B3%E6%98%AF-%E5%B0%81%E8%A3%85%EF%BC%8C%E7%BB%A7%E6%89%BF%EF%BC%8C%E5%A4%9A%E6%80%81"><span class="toc-number">1.1.1.</span> <span class="toc-text">他的核心思想是 封装，继承，多态</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#%E7%B1%BB%E4%B8%8E%E5%AF%B9%E8%B1%A1"><span class="toc-number">1.1.1.1.</span> <span class="toc-text">类与对象</span></a><ol class="toc-child"><li class="toc-item toc-level-6"><a class="toc-link" href="#%E5%88%9B%E5%BB%BA%E4%B8%80%E4%B8%AA%E5%AE%9E%E4%BE%8B"><span class="toc-number">1.1.1.1.1.</span> <span class="toc-text">创建一个实例</span></a></li><li class="toc-item toc-level-6"><a class="toc-link" href="#%E8%AE%BF%E9%97%AE%E5%B1%9E%E6%80%A7"><span class="toc-number">1.1.1.1.2.</span> <span class="toc-text">访问属性</span></a></li></ol></li></ol></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%86%85%E7%BD%AE%E7%B1%BB%E5%B1%9E%E6%80%A7"><span class="toc-number">1.1.2.</span> <span class="toc-text">内置类属性</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%AF%B9%E8%B1%A1%E9%94%80%E6%AF%81%EF%BC%88%E7%9C%8B%E7%B4%AF%E4%BA%86%EF%BC%89"><span class="toc-number">1.1.3.</span> <span class="toc-text">对象销毁（看累了）</span></a><ol class="toc-child"><li class="toc-item toc-level-6"><a class="toc-link" href="#%E7%88%B6%E7%B1%BB%E4%B8%8E%E5%AD%90%E7%B1%BB"><span class="toc-number">1.1.3.1.</span> <span class="toc-text">父类与子类</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#%E5%9C%A8Python-%E5%AD%90%E7%B1%BB%E7%BB%A7%E6%89%BF%E7%88%B6%E7%B1%BB%E6%9E%84%E9%80%A0%E5%87%BD%E6%95%B0%E8%AF%B4%E6%98%8E"><span class="toc-number">1.1.3.2.</span> <span class="toc-text">在Python 子类继承父类构造函数说明</span></a><ol class="toc-child"><li class="toc-item toc-level-6"><a class="toc-link" href="#%E5%B0%81%E8%A3%85%E5%92%8C%E5%A4%9A%E6%80%81%EF%BC%88%E6%96%B9%E6%B3%95%E9%87%8D%E5%86%99%E5%92%8C%E6%96%B9%E6%B3%95%E9%87%8D%E8%BD%BD%EF%BC%89"><span class="toc-number">1.1.3.2.1.</span> <span class="toc-text">封装和多态（方法重写和方法重载）</span></a></li><li class="toc-item toc-level-6"><a class="toc-link" href="#%E6%96%B9%E6%B3%95%E9%87%8D%E5%86%99"><span class="toc-number">1.1.3.2.2.</span> <span class="toc-text">方法重写</span></a></li></ol></li><li class="toc-item toc-level-5"><a class="toc-link" href="#%E6%96%B9%E6%B3%95%E9%87%8D%E8%BD%BD"><span class="toc-number">1.1.3.3.</span> <span class="toc-text">方法重载</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#%E8%BF%90%E7%AE%97%E7%AC%A6%E9%87%8D%E8%BD%BD"><span class="toc-number">1.1.3.4.</span> <span class="toc-text">运算符重载</span></a></li></ol></li></ol></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/03/Python-3/" title="Python基础学习3">Python基础学习3</a><time datetime="2026-12-03T04:00:00.000Z" title="发表于 2026-12-03 12:00:00">2026-12-03</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/11/21/python-for-while-practice/" title="Python循环小练习">Python循环小练习</a><time datetime="2026-11-21T04:29:00.000Z" title="发表于 2026-11-21 12:29:00">2026-11-21</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/11/21/python-practice%202/" title="Python小节小练习">Python小节小练习</a><time datetime="2026-11-21T04:29:00.000Z" title="发表于 2026-11-21 12:29:00">2026-11-21</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/11/21/Python-2/" title="Python基础学习2">Python基础学习2</a><time datetime="2026-11-21T04:22:00.000Z" title="发表于 2026-11-21 12:22:00">2026-11-21</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/11/21/Python-1/" title="Python基础学习1">Python基础学习1</a><time datetime="2026-11-21T04:00:00.000Z" title="发表于 2026-11-21 12:00:00">2026-11-21</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By cc16</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.2</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.2"></script><script src="/js/main.js?v=5.7.2"></script><div class="js-pjax"></div><script src="/js/script.js"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
